@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical Dice - Industrial Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="spec-0 dark">
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="neo-box p-4 flex items-center justify-between" style="grid-area: head;">
+            <div class="flex items-center gap-3">
+                <div class="w-2.5 h-2.5 bg-[var(--primary)] animate-pulse rounded-full"></div>
+                <h1 class="text-lg md:text-xl font-bold tracking-widest uppercase">Dice_Resonance</h1>
+            </div>
+
+            <div class="flex items-center gap-4 md:gap-6">
+                <div class="hidden sm:block text-right font-mono">
+                    <div class="text-[9px] text-[var(--subtext)]">UPTIME</div>
+                    <div id="session-timer" class="text-sm">00:00</div>
+                </div>
+                <button onclick="toggleTheme()"
+                    class="w-10 h-10 border-2 border-[var(--border)] flex items-center justify-center rounded hover:bg-[var(--primary)] hover:text-white transition-all">
+                    <span id="theme-icon" class="text-lg">☼</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Panel -->
+        <aside class="flex flex-col gap-4" style="grid-area: stats;">
+            <div class="neo-box p-5 md:p-6">
+                <div class="text-[10px] font-mono text-[var(--subtext)] mb-1 uppercase">Total_Yield</div>
+                <div id="score-val" class="text-3xl md:text-4xl font-bold font-mono tracking-tighter">00000</div>
+            </div>
+            <div class="neo-box p-5 md:p-6">
+                <div class="flex justify-between items-center mb-3">
+                    <div id="lvl-label" class="text-base md:text-lg font-bold uppercase">Stage_01</div>
+                    <div id="xp-pct" class="font-mono text-xs opacity-70">0%</div>
+                </div>
+                <div class="h-2.5 bg-[var(--bg)] border border-[var(--border)] overflow-hidden rounded-full">
+                    <div id="xp-bar" class="h-full bg-[var(--primary)] transition-all duration-700" style="width: 0%">
+                    </div>
+                </div>
+            </div>
+            <div class="neo-box p-4 flex-1 hidden xl:flex flex-col overflow-hidden">
+                <div class="text-[10px] font-mono text-[var(--subtext)] mb-3 uppercase tracking-widest">Telemetry_Feed
+                </div>
+                <div id="telemetry" class="font-mono text-[10px] space-y-1.5 opacity-60 custom-scroll overflow-y-auto">
+                    <div class="text-[var(--primary)]">> System link established...</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Deployment Area -->
+        <main class="neo-box flex flex-col items-center justify-center p-6 md:p-10 relative overflow-hidden"
+            style="grid-area: main;">
+            <!-- Decorative corner markers -->
+            <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[var(--primary)] opacity-40"></div>
+            <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[var(--primary)] opacity-40">
+            </div>
+
+            <div id="status-line"
+                class="text-[10px] md:text-xs font-mono uppercase mb-10 text-[var(--primary)] font-bold tracking-[0.4em] text-center">
+                Ready for deployment
+            </div>
+
+            <div class="flex gap-6 sm:gap-12 md:gap-20 mb-12 sm:mb-16">
+                <div id="dice1" class="dice">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div id="dice2" class="dice">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 w-full max-w-sm md:max-w-md">
+                <button onclick="roll()" id="roll-btn"
+                    class="btn-prime flex-1 text-sm md:text-base">Engage_Roll</button>
+                <button onclick="toggleAuto()" id="auto-btn"
+                    class="neo-box px-6 py-4 font-bold text-[10px] md:text-xs uppercase tracking-widest hover:border-[var(--primary)] transition-all">Auto_Run</button>
+            </div>
+        </main>
+
+        <!-- Log/History Panel -->
+        <aside class="neo-box flex flex-col p-4 md:p-5 overflow-hidden min-h-[300px] md:min-h-0"
+            style="grid-area: logs;">
+            <div
+                class="text-[10px] font-mono text-[var(--subtext)] mb-4 flex justify-between items-center uppercase tracking-widest">
+                <span>Signal_Log</span>
+                <span id="auto-tag" class="text-[var(--primary)] hidden font-bold animate-pulse">● AUTO_ON</span>
+            </div>
+            <div id="log-feed" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-2">
+                <!-- Data streams here -->
+            </div>
+        </aside>
+    </div>
+
+    <script src="apps.mjs"></script>
+</body>
+
+</html>

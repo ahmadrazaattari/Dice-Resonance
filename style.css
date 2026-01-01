@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    /* Light Mode */
+    --bg: #e2e8f0;
+    --surface: #ffffff;
+    --primary: #2563eb;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --subtext: #64748b;
+    --glow: rgba(37, 99, 235, 0.2);
+    --font-ui: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+.dark {
+    /* Dark Mode */
+    --bg: #030712;
+    --surface: #111827;
+    --primary: #3b82f6;
+    --border: #1f2937;
+    --text: #f8fafc;
+    --subtext: #94a3b8;
+    --glow: rgba(59, 130, 246, 0.3);
+}
+
+/* Color Spectrums (T-Key) */
+.spec-0 {
+    --primary: #3b82f6;
+}
+
+.spec-1 {
+    --primary: #10b981;
+}
+
+.spec-2 {
+    --primary: #ef4444;
+}
+
+.spec-3 {
+    --primary: #a855f7;
+}
+
+.spec-4 {
+    --primary: #f59e0b;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    transition: all 0.3s ease;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.neo-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0px var(--border);
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+/* Dice Styles - Responsive Sizing */
+.dice {
+    width: clamp(80px, 20vw, 110px);
+    height: clamp(80px, 20vw, 110px);
+    background: var(--surface);
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 10%;
+    gap: 5%;
+    box-shadow: 0 0 20px var(--glow);
+    position: relative;
+}
+
+.dot {
+    background: var(--primary);
+    border-radius: 50%;
+    visibility: hidden;
+    box-shadow: 0 0 5px var(--primary);
+}
+
+.rolling {
+    animation: roll-anim 0.2s infinite;
+}
+
+@keyframes roll-anim {
+    0% {
+        transform: translate(2px, 2px) rotate(5deg);
+    }
+
+    50% {
+        transform: translate(-2px, -2px) rotate(-5deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+.btn-prime {
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 1.25rem 2rem;
+    border: 2px solid transparent;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s;
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn-prime:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Layout Grid - Mobile First Approach */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "head"
+        "main"
+        "stats"
+        "logs";
+    padding: 1rem;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Tablet Layout */
+@media (min-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "head head"
+            "main main"
+            "stats logs";
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+}
+
+/* Desktop Layout */
+@media (min-width: 1280px) {
+    .dashboard {
+        grid-template-columns: 300px 1fr 350px;
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "head head head"
+            "stats main logs";
+        height: 100vh;
+        max-height: 1000px;
+    }
+
+    .fixed-height-scroll {
+        flex: 1;
+        overflow-y: auto;
+    }
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: var(--primary);
+}
+
+/* Animation for log entries */
+.log-entry {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
